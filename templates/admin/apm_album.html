@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Tracks Tools{% endblock %}
+
+{% block content %}
+{% include "search.html" ignore missing with context %}
+<form method="POST" class="myform">
+    <div>
+        <div class="col">
+            <div class="card" style="max-width: 85%; margin: 0 auto; border-radius: 20px; margin-top: 3vh;">
+                <div class="card-header" style="font-family: Impact; font-size: 20px">
+                    <h4><i class="fa-solid fa-compact-disc" style="color: #bb00ff;"></i>&nbsp;Album Dashboard
+                        &nbsp;&nbsp;</h4>
+                </div>
+                <div class="card-body">
+                    <div class="mycontainer" style="max-height:400px; overflow:auto;">
+                        <table class="table">
+                            <thead>
+                                <th colspan="4" style="text-align: left; margin-left: 5px;">
+                                    <em class="text-info">List of albums {{ albums.album_title }} </em>
+                                </th>
+                            </thead>
+                            <thead>
+                                <tr>
+                                    <th <th
+                                        style="position: sticky; top:0;z-index: 0; background-color:hsl(255, 18%, 96%);">
+                                        Album ID
+                                    </th>
+                                    <th
+                                        style="position: sticky; top:0;z-index: 0; background-color:hsl(255, 18%, 96%);">
+                                        Album Title</th>
+                                    <th
+                                        style="position: sticky; top:0;z-index: 0; background-color:hsl(255, 18%, 96%);">
+                                        Actions
+                                    </th>
+                                    <th
+                                        style="position: sticky; top:0;z-index: 0; background-color:hsl(255, 18%, 96%);">
+                                        Flag
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for album in albums %}
+                                <tr>
+                                    <td>{{ album.id }}</td>
+                                    <td>{{ album.album_title }}</td>
+                                    <td>
+                                        <a href="{{url_for('viewalbum',id=album.id)}}" class="btn btn-success"
+                                            style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem; font-weight: 900;">
+                                            <i class="fas fa-delete fa-xs"></i>
+                                            View Album
+                                        </a>&nbsp; | &nbsp;
+                                        <a href="{{url_for('delete_album',id=album.id)}}" class="btn btn-danger"
+                                            style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem; font-weight: 900;">
+                                            <i class="fas fa-delete fa-xs"></i>
+                                            Delete
+                                        </a>
+                                    </td>
+                                    </td>
+                                    <td>
+                                        <a href="{{url_for('flag1',id=album.id)}}" class="btn btn-warning"
+                                            style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem; font-weight: 900;">
+                                            <i class="fas fa-delete fa-xs"></i>
+                                            Flag
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+{% endblock %}

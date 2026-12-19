@@ -1,0 +1,32 @@
+<nav class="navbar" style="float:center;background-color: #7bffc8;">
+    <div class="container-fluid">
+        <form class="d-flex" role="search" style="margin: 0 auto;">
+            <select name="lookingfor" id="lookingfor" class="form-select">
+                {% for parameter in lookingfors %}
+                {% if parameter == lookingfor %}
+                    <option value="{{parameter}}" selected>{{lookingfors[parameter]}}</option>
+                {% else %}
+                    <option value="{{parameter}}">{{lookingfors[parameter]}}</option>
+                {% endif %}
+                {% endfor %}
+            </select>
+            <input class="form-control me-2" type="search" placeholder="Search" name="searchquery" id="query" value="{{searchquery}}">
+            <button class="btn btn-success" type="submit" style="margin: 0.5em;">
+                Search
+            </button>
+        </form>
+    </div>
+</nav>
+<style>
+    .d-flex input, select {
+        margin: 0.5em;
+        text-align: left;
+        padding: 5px;
+    }
+    #lookingfor {
+        width: 30%;
+    }
+    .d-flex input {
+        width: 50rem;
+    }
+</style>

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}
+View Genre Tracks
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card" style="margin: 5px;">
+        <div class="card-header"><i class="fa-solid fa-music" style="color: #ff0000;"></i>&nbsp;{{ genre.genre_name }}
+        </div>
+        <div class="card-body">
+            {% for song in songs %}
+            <div class="card" style="border-radius:20px; background-color: rgb(252, 247, 227);">
+                <div class="card-body">
+                    <div class="card-title" style="display: flex; justify-content: space-between;">
+                        <div class="col" style="text-align: left; margin-left: 30px;">
+                            <h3 style="font-style:italic;"> {{ song.title }} </h3>
+                            <h6 style="font-style:italic;">{{ song.artist_name }} |{{ song.created_date.month }}-{{
+                                song.created_date.year }} </h6>
+                        </div>
+                        <form method="POST" action="{{ url_for('song_rating', id=song.id) }}">
+                            <label for="rating">Rate:</label>
+                            <input type="number" name="rating" min="0" max="5" step="1" required>
+                            <input type="submit" value="Submit Rating">
+                        </form>
+                        <br><br>
+                    </div>
+                    <div class="card2" style="border-radius:20px;">
+                        <div class="card-body2">
+                            {{ song.lyric }}
+                            <h6 style="text-align: left; margin-left: 30px;">
+                                <a href="#" style="color:rgb(0, 161, 0);">
+                                    like
+                                </a>
+                                &nbsp;|&nbsp;
+                                <a href="#" style="color:rgb(0, 161, 0);">
+                                    comment
+                                </a>
+                            </h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}
+Delete Artist
+{% endblock %}
+
+{% block content %}
+
+<div class="card" style="margin-top : 50px; max-width: 25rem; margin: 0 auto;">
+    <div class="card-header" style="font-family: Impact; font-size: 40px">
+        Delete Artist : <code>{{artist.name}}</code>
+        <i class="fa-solid fa-boxes-stacked" style="color: #001aff;"></i>
+    </div>
+    <div class="card-body">
+        <form method="POST" class="myform">
+            <table>
+                <thead>
+                    <tr>
+                        <th colspan="2" style="text-align: center;"><h2 style="font-family: Impact; color: green;">Confirmation</h2></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th colspan="2" style="text-align: center;">
+                            <em class="text-center text-danger">Are you sure to delete <strong>&lt; {{artist.name}} &gt;</strong> from
+                                database?</em>                
+                        </th>
+                    </tr>
+                    <tr>
+                        <th style="text-align: center;">
+                            <input id="yes" name="choice" type="submit" value="YES" class="btn btn-danger btn-lg mt-3"
+                            style="width: fit-content;">
+                        </th>
+                        <th style="text-align: center;">
+                            <input id="no" name="choice" type="submit" value="NO" class="btn btn-success btn-lg mt-3"
+                            style="width: fit-content;">    
+                        </th>    
+                    </tr>
+                </tbody>
+            </table>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

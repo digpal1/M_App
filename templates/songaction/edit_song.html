@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}
+Update Song
+{% endblock %}
+
+{% block content %}
+<div class="container" style="width:50rem;margin-top:10px;">
+    <form method="POST" class="myform">
+        <h2 style="font-style:italic;">Update Song...</h2>
+        <div style="text-align: left; font-style:italic">
+            <label for="form-control" class="form-lable" style="color: blue;"><b>Title</b></label>
+            <input value="{{songs.title}}" class="form-control" type="text" name="title" id="title">
+            <!-- <label for="form-control" class="form-lable" style="color: blue;"><b>Created Date</b></label>
+            <input value="#" class="form-control" type="date" name="created_date"
+                id="created_date"> -->
+            <label for="form-control" class="form-lable" style="color: blue;"><b>Lyrics</b></label>
+            <input value="{{songs.lyric}}" style="height:10rem;" class="form-control" type="text" name="lyric"
+                id="lyric">
+            <label for="form-control" class="form-lable" style="color: blue;"><b>Duration</b></label>
+            <input value="{{songs.duration}}" class="form-control" type="text" name="duration" id="duration">
+            <p style="color: dodgerblue;">Updated Song library other information</p>
+            <label for="form-control" class="form-lable" style="color: blue;"><b>Artist Name</b></label>
+            <select class="form-control" type="text" name="singer" id="singer" required style="color: lightslategray;">
+                <option value="" selected disabled>Select Artist</option>
+                {% for artist in artists %}
+                    {% if artist.id==artist_id %}
+                    <option value="{{artist.id}}" selected>{{artist.artist_name}}</option>
+                    {% else %}
+                    <option value="{{artist.id}}">{{artist.artist_name}}</option>
+                    {% endif %}
+                {% endfor %}
+            </select>
+            <div style="padding-top: 10px;">
+                <a href="{{url_for('update_artist')}}" class="btn btn-warning"
+                    style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem; font-weight: 900;">
+                    <i class="fas fa-edit fa-xs"></i>
+                    Update Artist Database
+                </a>
+            </div>
+            <label for="form-control" class="form-lable" style="color: blue;"><b>Album Name</b></label>
+            <select class="form-control" type="text" name="album" id="album" required style="color: lightslategray;">
+                <option value="" selected disabled>Select Album</option>
+                {% for album in albums %}
+                    {% if songs.album_id==album.id %}
+                        <option value="{{songs.album_id}}" selected>{{album.album_title}}</option>
+                    {% else %}
+                        <option value="{{album.id}}">{{album.album_title}}</option>
+                    {% endif %}
+                {% endfor %}
+            </select>
+            <div style="padding-top: 10px;">
+                <a href="{{url_for('update_album')}}" class="btn btn-info"
+                    style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem; font-weight: 900;">
+                    <i class="fas fa-edit fa-xs"></i>
+                    Update Album Database
+                </a>
+            </div>
+            <label for="form-control" class="form-lable" style="color: blue;"><b>Genre Name</b></label>
+            <select class="form-control" type="text" name="genre" id="genre" required style="color: lightslategray;">
+                <option value="" selected disabled>Select Genre</option>
+                {% for genre in genres %}
+                    {% if genre.id == songs.genre_id %}
+                        <option value="{{songs.genre_id}}" selected>{{genre.genre_name}}</option>
+                    {% else %}
+                        <option value="{{genre.id}}">{{genre.genre_name}}</option>
+                    {% endif %}
+                {% endfor %}
+            </select>
+            <div style="padding-top: 10px;">
+                <a href="{{url_for('update_genre')}}" class="btn btn-light"
+                    style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem; font-weight: 900;">
+                    <i class="fas fa-edit fa-xs"></i>
+                    Update Genre Database
+                </a>
+            </div>
+            <div style="text-align: center;">
+                <em style="color: rgb(139, 0, 12);">*Do want to save song details to update Database?</em><br>
+                <input id="yes" name="choice" type="submit" value="YES" class="btn btn-danger btn-lg mt-3"
+                    style="width: fit-content;">
+                <input  id="no" name="choice" type="submit" value="NO" class="btn btn-success btn-lg mt-3"
+                    style="width: fit-content;">
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}
+Flag Song
+{% endblock %}
+
+{% block content %}
+
+<div class="card" style="max-width: 25rem; margin:auto; margin-top:10%;">
+    <div class="card-header" style="font-family: Impact; font-size: 40px">
+        Flag Song : <code>{{ song.title }}</code>
+    </div>
+    <div class="card-body">
+        <form method="POST" class="myform">
+            <table>
+                <thead>
+                    <tr>
+                        <th colspan="2" style="text-align: center;"><h2 style="font-family: Impact; color: green;">Confirmation</h2></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th colspan="2" style="text-align: center;">
+                            <em class="text-center text-danger">Are you sure to flag song <strong>&lt; {{ song.title }} &gt;</strong> from
+                                database? It will block song in user and creator dashboard!</em>                
+                        </th>
+                    </tr>
+                    <tr>
+                        <th style="text-align: center;">
+                            <input id="yes" name="choice" type="submit" value="Block" class="btn btn-danger btn-lg mt-3"
+                            style="width: fit-content;">
+                        </th>
+                        <th style="text-align: center;">
+                            <input id="no" name="choice" type="submit" value="Unblock" class="btn btn-success btn-lg mt-3"
+                            style="width: fit-content;">    
+                        </th>    
+                    </tr>
+                </tbody>
+            </table>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

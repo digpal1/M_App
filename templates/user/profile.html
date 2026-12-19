@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}
+Profile
+{% endblock %}
+
+{% block content %}
+
+<div>
+    <strong style="color: #e74229; font-size: 30px;">@{{ user.username }}</strong>
+    <ion-icon name="person-circle-outline"
+        style="color: #dd3918e2; width: 50px; height: 50px; vertical-align: middle"></ion-icon>
+</div>
+<div class="card" style="margin-top : 100px; max-width: 45rem; margin: 0 auto; border-radius:30px;background-color: rgb(169, 234, 235);">
+    <div class="card-header" style="font-family: Impact; font-size: 40px">
+        Update Profile
+        <ion-icon name="create-outline"></ion-icon>
+    </div>
+    <div class="card-body">
+        <form action='/profile' method="POST">
+            <table>
+                <tbody>
+                    <tr>
+                        <th><label for="form-control"><strong>Name:</strong></label></th>
+                        <td><input type="text" name="name" id="name" value="{{user.name}}"></td>
+                    </tr>
+                    <tr>
+                        <th><label for="form-control"><strong>Username: </strong></label></th>
+                        <td><input type="text" name="username" id="username" required value="{{user.username}}"></td>
+                    </tr>
+                    <tr>
+                        <th><label for="form-control"><strong>Password: </strong></label></th>
+                        <td><input type="password" name="password" id="password" required></td>
+                    </tr>
+                    <tr>
+                        <th><label for="form-control"><strong>Current Password: </strong></label></th>
+                        <td><input type="password" name="current_pass" id="current_pass" required></td>
+                    </tr>
+                    <tr>
+                        <th><label for="form-control"><strong>Creater: </strong></label></th>
+                        <td><input type="text" name="creater" id="creater"></td>
+                    </tr>
+                    <tr style="text-align: center;">
+                        <td colspan="2"><small><em style="color: gray; text-align: center;">Verify with your current password.</em></p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2"><input type="submit" value="Update" class="btn btn-success btn-lg"
+                                style="width: fit-content; text-align: center;"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block style %}
+<style>
+    table {
+        margin: 0 auto;
+    }
+    th {
+        text-align: left;
+    }
+</style>
+{% endblock %}

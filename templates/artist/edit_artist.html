@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}
+Edit Song
+{% endblock %}
+
+{% block content %}
+<div class="container" style="width:50rem;margin-top:20px;">
+    <form action="{{url_for('creator_edit', id=songs.id)}}" method="POST" class="myform">
+        <h1 style="font-style:italic;"><b>Edit Song...</b></h1><br><br>
+            <div style="text-align: left; font-style:italic">
+                <label for="form-control" class="form-lable">Title</label>
+                <input value="{{songs.title}}"  class="form-control" type="text" name="title" id="title">
+
+                <label for="form-control" class="form-lable">Lyrics</label>
+                <input value="{{songs.lyric}}" style="height:10rem;" class="form-control" type="text" name="lyric" id="lyric">          
+            
+                <label for="form-control" class="form-lable">Duration</label>
+                <input value="{{songs.duration}}"  class="form-control" type="text" name="duration" id="duration">
+                <br><br>
+                <p style="color: dodgerblue;">Updated Song library other information</p>
+                <label for="form-control" class="form-lable">Artist Name</label>
+                <input value="{{songs.artist_name}}" class="form-control" type="text" name="singer" id="singer" style="color: lightslategray;">
+                <br>
+                <select class="form-control" type="text" name="category" id="category" required style="color: lightslategray;">
+                    {% for artist in artists %}
+                        {% if artist.id == artist_id %}
+                            <option value="{{artist.id}}" selected>{{artist.name}}</option>
+                        {% else %}
+                            <option value="{{artist.id}}">{{artist.name}}</option>
+                        {% endif %}
+                    {% endfor %}
+                </select>
+                <a href="{{url_for('add_artist')}}" class="btn btn-warning"
+                    style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem; font-weight: 900;">
+                    <i class="fas fa-edit fa-xs"></i>
+                    Add Artist
+                </a>
+                <label for="form-control" class="form-lable"> Album :=> Name</label>
+                <input class="form-control" type="text" name="album" id="album" style="color: lightslategray;">
+
+                <label for="form-control" class="form-lable">Genre Name</label>
+                <input class="form-control" type="text" name="genre" id="genre" style="color: lightslategray;">
+            </div>
+            </div>
+        <br>
+        <input type="submit" value="Edit Songs" class="btn btn-primary" style="width: fit-content;">
+    </form>
+</div>
+{% endblock %}
+{% block style %}
+<style>
+    table {
+        margin: 0 auto;
+    }
+
+    tr {
+        padding: 5px;
+        width: 100%;
+    }
+
+    th,
+    td {
+        text-align: left;
+    }
+
+    select,
+    input {
+        text-align: right;
+        width: 100%;
+    }
+
+    hr {
+        width: 80%;
+        margin: 0 auto;
+    }
+
+    .mycontainer {
+        padding-top: 0.5em;
+        padding-bottom: 0.5em;
+        margin: 0 auto;
+        width: 80%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+</style>
+{% endblock %}

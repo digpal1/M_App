@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}
+Application Statistics
+{% endblock %}
+
+
+{% block content %}
+<div class="card" style="max-width: 90%; margin: 0 auto; border-radius: 20px; margin-top: 10vh;">
+  <div class="card-header" style="font-family: Impact; font-size: 20px">
+    <h3 style="color:rgb(255, 0, 115);font-style:italic;"><i class="fa-solid fa-user-tie fa-xl"
+        style="color: #990042;"></i>&nbsp;&nbsp; Application Statistics &nbsp;&nbsp;</h3>
+  </div>
+  <div class="card-body" style="background-color: rgba(239, 250, 250, 0.858);border-radius:20px;margin:.5%;">
+    <div class="mycontainer">
+      <h5 class="text-muted">App Performance</h5>
+    </div>
+    <table class="table" style="align-content: end">
+      <tbody>
+        <td>
+          <div class="card" style="width: 18rem; height: 10rem;">
+            <div class="card-body">
+              <h5 class="card-title">Normal User</h5><br>
+              <h6 style="font-style: italic; color:blue;">
+                Total Normal Users: {{ tnu }}
+              </h6>
+            </div>
+          </div>
+        </td>
+        <td>
+          <div class="card" style="width: 18rem; height: 10rem;">
+            <div class="card-body">
+              <h5 class="card-title">Total Tracks</h5><br>
+              <h6 style="font-style: italic; color:blue;">
+                Total Tracks: {{ tsu }}
+              </h6>
+            </div>
+          </div>
+        </td>
+        <td>
+          <div class="card" style="width: 18rem; height: 10rem;">
+            <div class="card-body">
+              <h5 class="card-title">Total Album</h5><br>
+              <h6 style="font-style: italic; color:blue;">
+                Total Albums: {{ tam }}
+            </div>
+          </div>
+        </td>
+        <td>
+          <div class="card" style="width: 18rem; height: 10rem;">
+            <div class="card-body">
+              <h5 class="card-title">Genre</h5><br>
+              <h6 style="font-style: italic; color:blue;">
+                Total Genres: {{ tgm }}
+              </h6>
+            </div>
+          </div>
+        </td>
+      </tbody>
+      <tbody>
+        <td>
+          <div class="card" style="width: 18rem; height: 10rem;">
+            <div class="card-body">
+              <h5 class="card-title">Total Creators</h5><br>
+              <h6 style="font-style: italic; color:blue;">
+                Total Creators: {{ tc }}
+              </h6>
+            </div>
+          </div>
+        </td>
+        <td>
+          <div class="card" style="width: 18rem; height: 10rem;">
+            <div class="card-body">
+              <h5 class="card-title">Various Key Graph</h5><br>
+              <h6 style="font-style: italic; color:blue;">
+                Various Key Graphs: {{ total_normal_users }}
+              </h6>
+              <button type="button" class="btn btn-primary btn"><a class="nav-link active" aria-current="page"
+                  href="{{url_for('chart')}}">Generate Graph</a></button>
+            </div>
+          </div>
+        </td>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block style %}
+<style>
+  .table {
+    margin: 0 auto;
+    width: 90%;
+  }
+
+  hr {
+    width: 80%;
+    margin: 0 auto;
+  }
+
+  .btn:hover {
+    color: blue;
+    background-color: greenyellow;
+    border-color: green;
+  }
+
+  .mycontainer {
+    padding-top: 0.5em;
+    padding-bottom: 0.5em;
+    margin-left: 5%;
+    width: 75%;
+    height: auto;
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+{% endblock %}

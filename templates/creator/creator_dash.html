@@ -1,0 +1,218 @@
+{% extends 'base.html' %}
+
+{% block title %}Creator Home{% endblock %}
+
+{% block content %}
+
+<div class="card" style="max-width: 95%; margin:0% auto; border-radius: 20px; margin-top: 5px;">
+    <div class="card-header" style="font-family: Impact;">
+        <h4 style="color:rgb(255, 0, 115);font-style:italic;"><b>{{ user.name }} : Account Statistics &nbsp;&nbsp;</b>
+        </h4>
+    </div>
+    <div class="card-body">
+        <table class="table" style="max-width: 95%; height: 7rem; margin:0% auto;">
+            <tbody>
+                <td>
+                    <div class="card">
+                        <div class="card-body">
+                            <h6 class="card-title">Total Songs Uploaded</h6><br>
+                            <h3 style="font-style: italic; color:blue;">
+                                {{ tsu }}
+                            </h3>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    <div class="card">
+                        <div class="card-body">
+                            <h6 class="card-title">Total Album</h6><br>
+                            <h3 style="font-style: italic; color:blue;">
+                                {{ tam }}
+                            </h3>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    <div class="card">
+                        <div class="card-body">
+                            <h6 class="card-title">Total Genre</h6><br>
+                            <h3 style="font-style: italic; color:blue;">
+                                {{ tgm }}
+                            </h3>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    <div class="card">
+                        <div class="card-body">
+                            <h6 class="card-title">Average Rating</h6><br>
+                            <h3 style="font-style: italic; color:blue;">
+                                {{ a_rating }}
+                            </h3>
+                        </div>
+                    </div>
+                </td>
+            </tbody>
+        </table>
+    </div>
+</div>
+<div class="card" style="max-width: 95%; margin: 0 auto; border-radius: 20px; margin-top: 5px;">
+    <div class="card-header">
+        <h4>{{ user.name }} : CREATE, READ, UPDATE and DELETE Dashboard</h4>
+    </div>
+    <div class="card-body">
+
+        <div class="row g-3">
+            <div class="col">
+                <div class="card"
+                    style="max-width: 95%; margin:0% auto; border-radius: 20px; margin-top: 10px; margin-left: 2%;">
+                    <div class="card-header" style="font-family: Impact; font-size: 20px">
+                        <h4><i class="fa-solid fa-music" style="color: #ff0000;"></i>&nbsp;Song Dashboard &nbsp;&nbsp;
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="mycontainer" style="max-height:350px; overflow:auto;">
+                            <table class="table">
+                             <thead>
+                                    <th colspan="4" style="text-align: left; margin-left: 5px;">
+                                        <em class="text-info">List of songs</em>
+                                        <a href="{{url_for('upload_song')}}" class="btn btn-light"
+                                            style="font-size: large; color:blue; font-weight:bold; float:right;">
+                                            <i class="fa-solid fa-music" style="color: #ff0000;"></i>&nbsp;
+                                            Upload Songs
+                                        </a>
+                                    </th>
+                                </thead>
+                                <thead>
+                                    <tr>
+                                        <th>Song ID</th>
+                                        <th>Song Title</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for song in songs %}
+                                    <tr>
+                                        <td>{{ song.id }}</td>
+                                        <td>{{ song.title }}</td>
+                                        <td>
+                                            <a href="{{url_for('view_lyric',id=song.id)}}" class="btn btn-success"
+                                                style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem; font-weight: 900;">
+                                                <i class="fas fa-edit fa-xs"></i>
+                                                View Lyrics
+                                            </a>&nbsp;|&nbsp;
+                                            <a href="{{url_for('edit_song',id=song.id)}}" class="btn btn-warning"
+                                                style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem; font-weight: 900;">
+                                                <i class="fas fa-edit fa-xs"></i>
+                                                Edit
+                                            </a>&nbsp;|&nbsp;
+                                            <a href="{{url_for('delete_song',id=song.id)}}" class="btn btn-danger"
+                                                style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem; font-weight: 900;">
+                                                <i class="fas fa-delete fa-xs"></i>
+                                                Delete
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card" style="max-width: 95%; margin: 0 auto; border-radius: 20px; margin-top: 10px;">
+                    <div class="card-header" style="font-family: Impact; font-size: 20px">
+                        <h4><i class="fa-solid fa-genderless" style="color: #005eff;"></i>&nbsp;Genre Dashboard
+                            &nbsp;&nbsp;</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="mycontainer" style="max-height:350px; overflow:auto;">
+                            <table class="table">
+                                <thead>
+                                    <th colspan="4" style="text-align: left; margin-left: 5px;">
+                                        <em class="text-info">List of Genres</em>
+                                        <a href="{{url_for('update_genre')}}" class="btn btn-light"
+                                            style="font-size: large; color:blue; font-weight:bold; float:right;">
+                                            <i class="fa-solid fa-music" style="color: #ff0000;"></i>&nbsp;
+                                            Upload Genres
+                                        </a>
+                                    </th>
+                                </thead>
+                                <thead>
+                                    <tr>
+                                        <th>Genre ID</th>
+                                        <th>Genre Name</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for genre in genres %}
+                                    <tr>
+                                        <td>{{ genre.id }}</td>
+                                        <td>{{ genre.genre_name }}</td>
+                                        <td>
+                                            <a href="{{url_for('update_genre',id=genre.id)}}" class="btn btn-warning"
+                                                style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem; font-weight: 900;">
+                                                <i class="fas fa-edit fa-xs"></i>
+                                                Edit
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card" style="max-width: 95%; margin: 0 auto; border-radius: 20px; margin-top: 10px;">
+                    <div class="card-header" style="font-family: Impact; font-size: 20px">
+                        <h4><i class="fa-solid fa-compact-disc" style="color: #bb00ff;"></i>&nbsp;Album Dashboard
+                            &nbsp;&nbsp;</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="mycontainer" style="max-height:350px; overflow:auto;">
+                            <table class="table">
+                                <thead>
+                                    <th colspan="4" style="text-align: left; margin-left: 5px;">
+                                        <em class="text-info">List of albums</em>
+                                        <a href="{{url_for('update_album')}}" class="btn btn-light"
+                                            style="font-size: large; color:blue; font-weight:bold; float:right;">
+                                            <i class="fa-solid fa-music" style="color: #ff0000;"></i>&nbsp;
+                                            Upload Albums
+                                        </a>
+                                    </th>
+                                </thead>
+                                <thead>
+                                    <tr>
+                                        <th>Album ID</th>
+                                        <th>Album Title</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for album in albums %}
+                                    <tr>
+                                        <td>{{ album.id }}</td>
+                                        <td>{{ album.album_title }}</td>
+                                        <td>
+                                            <a href="{{url_for('update_album',id=album.id)}}" class="btn btn-warning"
+                                                style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem; font-weight: 900;">
+                                                <i class="fas fa-edit fa-xs"></i>
+                                                Edit
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

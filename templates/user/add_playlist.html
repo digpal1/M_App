@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}
+Add Playlist
+{% endblock %}
+
+{% block content %}
+<form method="POST" class="myform">
+    <div class="card" style="max-width: 50%; margin: 0 auto; border-radius: 20px; margin-top: 5vh;">
+        <div class="card-header">
+            <h4>Create Playlist</h4>
+        </div>
+        <label for="form-control" class="form-lable" style="text-align:left; margin-top:2vh; margin-left:50px; font-style:italic;color:blue;"><b>Playlist Title<b></label>
+        <input class="form-control" type="text" name="title" id="title" style="color: lightslategray; max-width: 90%;  margin:0% auto;"><br><br>
+        <input style="text-align: center;" type="submit" value="Create" class="btn btn-primary"><br><br>
+    </div>
+    <div class="card" style="max-width: 50%; margin: 0 auto; border-radius: 20px; margin-top: 5vh;">
+        <div class="card-header">
+            <h4>Hey {{ user.name }} ! Your Existing Playlist</h4>
+        </div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col">
+                    <div class="card"
+                        style="max-width: 90%; margin:0% auto; border-radius: 20px; margin-top: 5vh;">
+                        <div class="card-body">
+                            <div class="mycontainer" style="max-height:250px; overflow:auto;">
+                                <table class="table">
+                                    <tbody>
+                                        {% for playlist in playlists %}
+                                        <tr>
+                                            <td>{{ playlist.title }}</td>
+                                            <td>
+                                                <a href="{{url_for('add_to_playlist',id=playlist.id)}}" class="btn btn-success"
+                                                style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem; font-weight: 900;">
+                                                <i class="fas fa-edit fa-xs"></i>
+                                                Add Songs
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+{% endblock %}
+
+
+{% block style %}
+
+{% endblock %}

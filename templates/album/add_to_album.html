@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Songs addition to Creator's Album
+{% endblock %}
+
+{% block content %}
+<div class="container" style="width:50rem;margin-top:100px;">
+    <form method="POST" class="myform">
+        <h2 style="margin-top:2vh;font-style:italic;color:blue;">Add Songs to Album</h2>
+        <div style="text-align: left; font-style:italic">
+            <label for="form-control" class="form-lable" style="font-weight: bold;">Album Name</label>
+            <select class="form-control" type="text" name="selected_album" id="selected_album" required
+                style="color: lightslategray;">
+                <option value="Select">Select Album</option>
+                {% for album in albums %}
+                <option value="{{album.id}}" style="color: blue;">{{ album.album_title }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div style="text-align: left; font-style:italic; margin-top: 5vh;">
+            <label>Select Songs:</label>
+            {% for song in song %}
+            <div>
+                <input type="checkbox" name="selected_songs" value="{{ song.id }}">
+                <label>{{ song.title }}</label>
+            </div>
+            {% endfor %}
+        </div><br><br>
+        <input type="submit" value="Add to Album" style="background-color:rgb(255, 0, 93); border-radius:15px; padding:1%; color: white;">
+    </form>
+</div>
+{% endblock %}

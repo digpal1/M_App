@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}
+Song Ratings Bar Graph
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>Song Ratings Bar Graph</h2>
+    <img src="#" alt="Song Ratings Bar Graph">
+</div>
+<div class="container">
+    <div class="card" style="max-width: 85%; margin:0% auto; border-radius: 20px; margin-top: 3vh;">
+        <div class="card-header" style="font-family: Impact; font-size: 20px">
+            <h4><i class="fa-solid fa-music" style="color: #ff0000;"></i>&nbsp;Song Dashboard &nbsp;&nbsp;
+            </h4>
+        </div>
+        <div class="card-body">
+            <img src="data:image/png;base64,{{ plot_url }}" alt="Matplotlib Plot">
+        </div>
+    </div>
+</div>
+{% endblock %}

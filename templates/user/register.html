@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}
+Register
+{% endblock %}
+
+{% block content %}
+
+<h4>Hello, from New User Register page!</h4>
+
+<div class="card" style="margin-top : 50px; max-width: 25rem; margin: 0 auto;">
+    <div class="card-header" style="font-family: Impact; font-size: 40px">
+        Register
+        <ion-icon name="person-add-outline"></ion-icon>
+    </div>
+    <div class="card-body">
+        <form action='/register' method="POST" class="myform">
+            <table>
+                <tr>
+                    <th><label for="form-control"><strong>Name:&nbsp;&nbsp; </strong></label></th>
+                    <td><input type="text" name="name" id="name"></td>
+                </tr>
+                <tr>
+                    <th><label for="form-control"><strong>Username:&nbsp;&nbsp; </strong></label></th>
+                    <td><input type="text" name="username" id="username" required></td>
+                </tr>
+                <tr>
+                    <th><label for="form-control"><strong>Password:&nbsp;&nbsp; </strong></label></th>
+                    <td><input type="password" name="password" id="password" required></td>
+                </tr>
+                
+            </table>
+            <br>
+            <input type="submit" value="Register" class="btn btn-primary" style="width: fit-content;">
+        </form>
+    </div>
+</div>
+
+{% endblock %}
+{% block style %}
+<style>
+    /* .form {
+        display: flex;
+        flex-direction: column;
+        width: 50%;
+        margin: 0 auto;
+        align-items: center;
+    } */
+    /* don't overide */
+    table {
+        margin: 0 auto;
+    }
+
+    tr {
+        padding: 5px;
+        width: 100%;
+    }
+
+    th,
+    td {
+        text-align: left;
+    }
+
+    select, input {
+        text-align: center;
+        width: 100%;
+    }
+
+    hr {
+        width: 80%;
+        margin: 0 auto;
+    }
+
+    .mycontainer {
+        padding-top: 0.5em;
+        padding-bottom: 0.5em;
+        margin: 0 auto;
+        width: 80%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    /* 
+    select {
+        font-family: sans-serif;
+        font-size: 1rem;
+        padding : 5px;
+        width: 90%;
+        height: 100%;
+        margin-bottom: 10px;
+    } */
+    /* #mfgdate {
+        font-family: sans-serif;
+        font-size: 1rem;
+        padding : 2px;
+        width: 90%;
+        height: 100%;
+        margin-bottom: 10px;
+    } */
+</style>
+{% endblock %}

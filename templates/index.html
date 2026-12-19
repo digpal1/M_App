@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}
+User Dashboard
+
+{% endblock %}
+
+{% block content %}
+{% include "search.html" ignore missing with context %}
+<div class="container-fluid">
+  <!-- Recommended Tracks to div  -->
+  <div class="container-fluid">
+    <div class="card" style="margin-top: 15px;">
+      <div class="card-header" style="text-align: left; font-size: 20px;font-style: italic;color:blue;">Recommended Tracks</div>
+      <div class="card-body" style="margin:.1rem; padding:.1rem;">
+        <div class="overflow-x-scroll">
+          <div class="container-fluid" style="display: flex; justify-content:flex-start; width:215vh;padding:1px;">
+            {% for song in songs %}
+            <div class="card" style="width: 15rem; height: 6rem; margin: 4px;">
+              <div class="card-header" style="font-size: 20px; height:4vh;"><i class="fa-solid fa-music"
+                  style="color: #ff0000;font-size: 15px;"></i>
+                &nbsp;{{ song.title }}&nbsp;<a style="font-size: 20px; color:darkred;"> *{{ ratings[loop.index0]}}</a>
+              </div>
+              <div class="card-body">
+                <form method="POST">
+                  <a href="{{url_for('view_lyric',id=song.id)}}" class="btn btn-info "
+                    style="--bs-btn-padding-y: .1rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: 1rem;">
+                    <i class="fa-solid fa-circle-play" style="color: #0303f8;"></i>
+                    Play
+                  </a>
+                </form>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- User Playlist -->
+  <div class="container-fluid">
+    <div class="card" style="margin: 0 auto; margin-top: 15px;">
+      <div class="card-header" style="text-align: left;font-size: 20px;font-style: italic;color:blue;">{{ user.name }} > Playlist
+        <a href="{{url_for('add_playlist')}}" class="btn btn-warning "
+          style="--bs-btn-padding-y: .1rem; --bs-btn-padding-x: .3rem; --bs-btn-font-size: 1rem; float:right;">
+          Create Playlist
+        </a>
+      </div>
+      <div class="card-body" style="margin:.1rem; padding:.1rem;">
+        <div class="overflow-x-scroll">
+          <div class="container-fluid" style="display: flex; justify-content:flex-start;width:215vh;padding:1px;">
+            {% for playlist in playlists %}
+            {% if user.id==playlist.user_id %}
+            <div class="card" style="width: 15rem; height: 6rem; margin: 4px;">
+              <div class="card-header" style="font-size: 20px; height:4vh;"><i class="fa-solid fa-music"
+                  style="color: #ff0000;font-size: 20px;"></i>&nbsp;{{playlist.title}}
+              </div>
+              <div class="card-body">
+                <form method="POST">
+                  <a href="{{url_for('viewtracks', id=playlist.id)}}" class="btn btn-info "
+                  style="--bs-btn-padding-y: .1rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: 1rem;">
+                    <i class="fa-solid fa-circle-play" style="color: #0303f8;"></i>
+                    View Tracks
+                  </a>
+                </form>
+              </div>
+            </div>
+            {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- For Album -->
+  <div class="container-fluid">
+    <div class="card" style="margin: 0 auto; margin-top: 15px;">
+      <div class="card-header" style="text-align: left;font-size: 20px;font-style: italic;color:blue;">Albums</div>
+      <div class="card-body" style="margin:.1rem; padding:.1rem;">
+        <div class="overflow-x-scroll">
+          <div class="container-fluid" style="display: flex; justify-content:flex-start;width:215vh;padding:1px;">
+            {% for album in albums %}
+            <div class="card" style="width: 15rem; height: 6rem; margin: 4px;">
+              <div class="card-header" style="font-size: 20px; height:4vh;"><i class="fa-solid fa-music"
+                  style="color: #ff0000;font-size: 20px;"></i>&nbsp;{{album.album_title}}</div>
+              <div class="card-body">
+                <form method="POST">
+                  <a href="{{url_for('viewalbum', id=album.id)}}" class="btn btn-info "
+                  style="--bs-btn-padding-y: .1rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: 1rem;">
+                    <i class="fa-solid fa-circle-play" style="color: #0303f8;"></i>
+                    View Tracks
+                  </a>
+                </form>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- For Genre -->
+  <div class="container-fluid">
+    <div class="card" style="margin: 0 auto; margin-top: 15px;">
+      <div class="card-header" style="text-align: left;font-size: 20px;font-style: italic;color:blue;">Genres</div>
+      <div class="card-body" style="margin:.1rem; padding:.1rem;">
+        <div class="overflow-x-scroll">
+          <div class="container-fluid" style="display: flex; justify-content:flex-start;width:215vh;padding:1px;">
+            {% for genre in genres %}
+            <div class="card" style="width: 15rem; height: 6rem; margin: 4px;">
+              <div class="card-header" style="font-size: 20px; height:4vh;"> <i class="fa-solid fa-music"
+                  style="color: #ff0000;font-size: 20px;"></i>&nbsp;{{genre.genre_name}}
+              </div>
+              <div class="card-body">
+                <form method="POST">
+                  <a href="{{url_for('viewgenre', id=genre.id)}}" class="btn btn-info "
+                  style="--bs-btn-padding-y: .1rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: 1rem;">
+                    <i class="fa-solid fa-circle-play" style="color: #0303f8;"></i>
+                    View Tracks
+                  </a>
+                </form>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

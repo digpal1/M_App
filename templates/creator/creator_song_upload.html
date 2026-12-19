@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Creator Home{% endblock %}
+
+{% block content %}
+
+<div class="container" style="width:50rem;margin-top:100px;">
+    <form method="POST" class="myform">
+        <h1 style="font-style:italic; font-weight: bold; color:blue"><b>Upload Song...</b></h1><br><br>
+        <div style="text-align: left; font-style:italic">
+            <label for="form-control" class="form-lable" style="font-weight: bold;">Song Title</label>
+            <input class="form-control" type="text" name="title" id="title">
+
+            <label for="form-control" class="form-lable" style="font-weight: bold;">Artist Name</label>
+            <select class="form-control" type="text" name="singer" id="singer" required style="color: lightslategray;">
+                <option value="Select">Select Artist</option>
+                {% for artist in artists %}
+                <option value="{{artist.id}}" style="color: blue;">{{artist.artist_name}}</option>
+                {% endfor %}
+            </select>
+            <div style="padding-top: 10px;">
+                <a href="{{url_for('update_artist')}}" class="btn btn-warning"
+                    style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: 0.5rem; --bs-btn-font-size: .75rem; font-weight: 900;">
+                    <i class="fas fa-edit fa-xs"></i>
+                    New Artist
+                </a>
+            </div>
+            <label for="form-control" class="form-lable" style="font-weight: bold;">Duration</label>
+            <input class="form-control" type="text" name="duration" id="duration">
+
+            <label for="form-control" class="form-lable" style="font-weight: bold;">Lyrics</label>
+                <p>
+                    <input style="height:10rem;" class="form-control" type="text" name="lyric" id="lyric">
+                </p>
+        </div>
+        <br>
+        <input type="submit" value="Upload" class="btn btn-primary">
+    </form>
+</div>
+{% endblock %}

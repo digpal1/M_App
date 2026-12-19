@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}
+List of Artist in database
+{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 90%; margin: 0 auto; border-radius: 20px; margin-top: 10px;">
+  <div class="card-header" style="font-family: Impact; font-size: 20px">
+    <h3>Artists</h3>
+  </div>
+  <div class="card-body" style="max-height:500px; overflow:auto;">
+    <div class="card-header">
+      <a href="{{url_for('add_artist')}}" class="btn btn-light">
+        <i class="fa-solid fa-file-circle-plus fa-2xl" style="color: blue;"></i>
+        Add New
+      </a>
+    </div>
+    <table class="table">
+      <thead>
+        <th colspan="7" style="text-align: left; margin-left: 5px;">
+          <h6 style="text-align: left; margin-left: 0 auto;"><em>Showing Artist</em>
+          </h6>
+        </th>
+      </thead>
+      <thead>
+        <tr>
+          <th style="position: sticky; top:0;z-index: 1; background-color:hsl(255, 18%, 96%);">Artist ID</th>
+          <th style="position: sticky; top:0;z-index: 1; background-color:hsl(255, 18%, 96%);">Artist Name</th>
+          <th style="position: sticky; top:0;z-index: 1; background-color:hsl(255, 18%, 96%);">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if artists|length > 0 %}
+        {% for artist in artists %}
+        <tr>
+          <td>{{artist.id}}</td>
+          <td>{{artist.artist_name}}</td>
+          <td>
+            <a href="{{url_for('edit_artist', id=artist.id)}}" class="btn btn-primary"
+              style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem;">
+              <i class="fas fa-edit fa-xs"></i>
+              Edit
+            </a>&nbsp;|&nbsp;
+            <a href="{{url_for('delete_artist', id=artist.id)}}" class="btn btn-danger"
+              style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem;">
+              <i class="fas fa-delete fa-xs"></i>
+              Delete
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+        {% else %}
+        <tr>
+          <td colspan="7">
+            <strong><em style="color: lightsalmon;">No Artist registered yet, please register.</em></strong>
+          </td>
+        </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+{% block style %}
+
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Creator Dashboard{% endblock %}
+
+{% block content %}
+<div class="container" style="width:50rem;margin-top:100px;">
+    <form method="POST" class="myform">
+        <div class="card" style="border-radius: 20px;">
+            <div class="card-body">
+                <div class="card-title">
+                    <p class="card-title" style="font-size:50px;font-family:Impact;">Register as creator</p>
+                    <p style="font-style:italic;">Create new Songs, Albums and much more...</p>
+                    <br><br>
+                    <p style="color:crimson;font-style:italic;">Warning:&nbsp;{{user.name}} ! Do you really want to be a creator <strong></strong> to have some fun</p>
+                    <div style="display: flex;align-items:center;justify-content:space-around;flex-direction:row;margin:1%; padding:1%">
+                        <input id="yes" name="choice" type="submit" value="YES" class="btn btn-danger btn-lg mt-3"
+                        style="width: fit-content;">
+                        <input id="no" name="choice" type="submit" value="NO" class="btn btn-success btn-lg mt-3"
+                        style="width: fit-content;">    
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>        
+{% endblock %}
+
+
+
+
+

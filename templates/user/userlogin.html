@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}
+User/Creator Login
+{% endblock %}
+
+{% block content %}
+<div style="margin-top : 20vh;"></div>
+<div class="card"
+  style="margin-top : 50px; max-width: 40rem; margin: 0 auto; border-radius:30px; background-color: rgb(169, 234, 235);">
+  <div class="card-header" style="font-family:'Courier New', Courier, monospace; font-size: 40px">
+    <i class="fa-solid fa-user" style="color: #4c11ee;"></i>
+    <b>User Login</b>
+    <i class="fa-solid fa-right-to-bracket" style="color: #0d34f8;"></i>
+  </div>
+  <div class="card-body">
+    <form method="POST" class="myform">
+      <div class="myform">
+        <label for="username"><strong>Username: </strong></label>
+        <input type="text" name="username" id="username" required><br><br>
+      </div>
+      <div class="myform">
+        <label for="password"><strong>Password: </strong></label>
+        <input type="password" name="password" id="password" required><br><br>
+      </div>
+      <div class="myform">
+        <label></label>
+        <input type="submit" value="Login" class="btn btn-primary">
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

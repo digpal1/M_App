@@ -1,0 +1,81 @@
+<nav class="navbar navbar-expand-lg" data-bs-theme="light" style="background-color: #2a109d; width: 100%;">
+    <div class="d-flex">
+        {% if user %}
+        {% if user.is_admin %}
+        <div class="container" >
+            <div class="container-fluid">
+                <a class="navbar-brand" style="font-weight: 600;">Administrator Dashboard</a>
+            </div>
+            <div class="position-absolute bottom-0 end-0" style="margin-bottom:1vh;margin-right:2%">
+                <a class="nav-link" href="{{'logout'}}" style="float: right; font-weight: 900;">&nbsp; Logout &nbsp;</a>
+                <a class="nav-link" href="{{url_for('apm_track')}}" style="float: right; font-weight: 900;">&nbsp;
+                    Track &nbsp;|</a>
+                <a class="nav-link" href="{{url_for('apm_album')}}" style="float: right; font-weight: 900;">&nbsp;
+                    Album &nbsp;|</a>
+                <a class="nav-link" href="{{url_for('appmanager')}}" style="float: right; font-weight: 900;">&nbsp;
+                    Admin Dashboard &nbsp;|</a>
+            </div>
+        </div>
+        {% else %}
+        <div>
+            {% if not user.is_admin and not user.is_creator %}
+            <a class="navbar-brand" style="margin-left:auto;font-weight:600;">Normal User's Home Page</a>
+            {% else %}
+            <a class="navbar-brand" style="margin-left:auto;font-weight: 600;">Creator Home Page</a>
+            {% endif %}
+            <a class="nav-link" href="{{url_for('index')}}" style="font-weight: 900;">{{user.name}} | Home </a>
+        </div>
+        <div>
+
+            <div class="position-absolute bottom-0 end-0" style="margin-right: 2%;margin-bottom:1vh;">
+                {% if not user.is_admin and user.is_creator %}
+                <a class="nav-link" href="{{url_for('index')}}" style="float: left; font-weight: 900;">
+                    &nbsp;&nbsp;Music Dashboard |</a>
+                <a class="nav-link" href="{{url_for('creator_dash')}}" style="float: left; font-weight: 900;">
+                    &nbsp;&nbsp;Creator Dashboard |</a>
+                {% else %}
+                <a class="nav-link" href="{{url_for('creator')}}" style="float: left; font-weight: 900;">
+                    &nbsp;&nbsp;Creator Account &nbsp;&nbsp; |</a> &nbsp;&nbsp;
+                {% endif %}
+                <a class="nav-link" href="{{url_for('profile')}}" style="float: left; font-weight: 900;">
+                    &nbsp;&nbsp;Profile |</a>
+                <a class="nav-link" href="{{url_for('logout')}}" style="float: right; font-weight: 900;">
+                    &nbsp;&nbsp;Logout</a>
+            </div>
+        </div>
+        {% endif %}
+        {% else %}
+        <div class="container-fluid" style="text-align: center;">
+            <a class="navbar-brand" href="{{url_for('musicapp')}}" style="font-weight: 600;">Music Streaming App</a>
+        </div>
+        <div class="position-absolute bottom-0 end-0" style="margin-right:2%;margin-bottom:1vh;">
+            <a class="nav-link" href="{{url_for('musicapp')}}" style="float: right; font-weight: 900;"> &nbsp; Home</a>
+            <a class="nav-link" href="{{url_for('apmlogin')}}" style="float: right; font-weight: 900;"> App Admin Login
+                &nbsp; |</a>
+        </div>
+        {% endif %}
+    </div>
+</nav>
+
+<style>
+    .container-fluid {
+        padding-left: 50px;
+        padding-right: 50px;
+    }
+
+    .navbar {
+        position: relative;
+        flex-wrap: nowrap;
+    }
+
+    .container {
+        text-align: center;
+        display: inline-block;
+    }
+
+    .nav {
+        display: flex;
+        justify-content: space-between;
+        margin-left: 10%;
+    }
+</style>

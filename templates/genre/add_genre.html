@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}
+Add Genre
+{% endblock %}
+
+{% block content %}
+<div class="container" style="width:50rem;margin-top:20px;">
+    <form method="POST" class="myform">
+        <h1 style="font-style:italic;"><b>Add New Genre</b></h1><br><br>
+        <label for="form-control" class="form-lable">Genre Name</label>
+        <input class="form-control" type="text" name="name" id="name" style="color: lightslategray;">
+        <br>
+        <br>
+        <input type="submit" value="Add" class="btn btn-primary" style="width: fit-content;">
+    </form>
+</div>
+{% endblock %}
+{% block style %}
+
+{% endblock %}
